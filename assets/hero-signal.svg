@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 150" width="800" height="150" role="img" aria-label="Live animated signal line transitioning across synth, ascii, purge, and siem patterns">
+  <style>
+    .frame-tick {
+      fill: none;
+      stroke: #30363d;
+      stroke-width: 1;
+    }
+    .grid-line {
+      stroke: #30363d;
+      stroke-width: 0.75;
+      stroke-dasharray: 2 5;
+      opacity: 0.55;
+    }
+    .signal-base {
+      fill: none;
+      stroke: #30363d;
+      stroke-width: 1.25;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .signal-line {
+      fill: none;
+      stroke: #e6edf3;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .signal-trace {
+      fill: none;
+      stroke: #a371f7;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 64 960;
+      stroke-dashoffset: 64;
+      animation: trace 4.8s linear infinite;
+    }
+    .reticle {
+      stroke: #a371f7;
+      stroke-width: 1;
+      opacity: 0.35;
+      animation: scan-x 4.8s linear infinite;
+    }
+    .end-dot {
+      fill: #a371f7;
+    }
+    .end-halo {
+      fill: none;
+      stroke: #a371f7;
+      stroke-width: 1.25;
+      transform-origin: 748px 72px;
+      animation: beacon 2s ease-out infinite;
+    }
+    .end-halo-inner {
+      fill: #a371f7;
+      opacity: 0.25;
+      transform-origin: 748px 72px;
+      animation: pulse 2s ease-in-out infinite;
+    }
+    .hud-tag {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 9.5px;
+      fill: #8b949e;
+      letter-spacing: 0.08em;
+    }
+    .label {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 10.5px;
+      fill: #8b949e;
+      text-anchor: middle;
+      letter-spacing: 0.08em;
+      animation: zone-lit 4.8s linear infinite;
+    }
+    .z1 { animation-delay: 0.0s; }
+    .z2 { animation-delay: 1.2s; }
+    .z3 { animation-delay: 2.4s; }
+    .z4 { animation-delay: 3.6s; }
+
+    @keyframes trace {
+      0%   { stroke-dashoffset: 64; opacity: 0; }
+      5%   { opacity: 1; }
+      92%  { opacity: 1; }
+      100% { stroke-dashoffset: -960; opacity: 0; }
+    }
+    @keyframes scan-x {
+      0%   { transform: translateX(0px); opacity: 0; }
+      5%   { opacity: 0.35; }
+      92%  { opacity: 0.35; }
+      100% { transform: translateX(708px); opacity: 0; }
+    }
+    @keyframes zone-lit {
+      0%, 26%, 100% { fill: #8b949e; }
+      6%, 20%       { fill: #e6edf3; }
+    }
+    @keyframes beacon {
+      0%   { transform: scale(0.7); opacity: 0.85; }
+      100% { transform: scale(2.8); opacity: 0; }
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 0.25; }
+      50%      { transform: scale(1.6); opacity: 0.45; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .signal-trace, .reticle, .end-halo, .end-halo-inner, .label {
+        animation: none;
+      }
+      .signal-trace, .reticle, .end-halo { opacity: 0; }
+      .end-halo-inner { transform: scale(1); opacity: 0.25; }
+      .label { fill: #8b949e; }
+    }
+  </style>
+
+  <!-- Corner scope brackets -->
+  <path class="frame-tick" d="M 24 28 L 24 18 L 36 18" />
+  <path class="frame-tick" d="M 764 18 L 776 18 L 776 28" />
+  <path class="frame-tick" d="M 24 106 L 24 116 L 36 116" />
+  <path class="frame-tick" d="M 764 116 L 776 116 L 776 106" />
+
+  <!-- Subtle HUD header -->
+  <text class="hud-tag" x="42" y="21">CH01 · SIGNAL BUS</text>
+  <text class="hud-tag" x="758" y="21" text-anchor="end">LIVE</text>
+
+  <!-- Horizontal reference lines -->
+  <line class="grid-line" x1="40" y1="72" x2="748" y2="72" />
+  <line class="grid-line" x1="215" y1="30" x2="215" y2="112" />
+  <line class="grid-line" x1="395" y1="30" x2="395" y2="112" />
+  <line class="grid-line" x1="565" y1="30" x2="565" y2="112" />
+
+  <!-- Sweeping vertical reticle -->
+  <line class="reticle" x1="40" y1="28" x2="40" y2="114" />
+
+  <!-- Continuous signal path: synth -> ascii -> purge -> siem -->
+  <path class="signal-line" d="
+    M 40 72
+    L 58 72 L 58 44 L 86 44 L 86 98 L 114 98 L 114 50 L 146 50 L 146 90 L 176 90 L 176 72 L 215 72
+    L 228 72 L 228 60 L 234 60 L 234 84 L 240 84 L 240 54 L 246 54 L 246 90 L 252 90 L 252 62 L 258 62 L 258 82 L 264 82 L 264 52 L 270 52 L 270 92 L 276 92 L 276 60 L 282 60 L 282 84 L 288 84 L 288 56 L 294 56 L 294 88 L 300 88 L 300 62 L 306 62 L 306 82 L 312 82 L 312 54 L 318 54 L 318 90 L 324 90 L 324 62 L 330 62 L 330 82 L 336 82 L 336 58 L 342 58 L 342 86 L 348 86 L 348 64 L 354 64 L 354 80 L 360 80 L 360 72 L 395 72
+    L 565 72
+    L 586 72 L 594 38 L 602 100 L 610 56 L 618 72 L 644 72 L 653 28 L 661 108 L 670 46 L 678 72 L 704 72 L 712 50 L 718 88 L 725 64 L 732 72 L 748 72
+  " />
+
+  <!-- Traveling accent phosphor trace -->
+  <path class="signal-trace" d="
+    M 40 72
+    L 58 72 L 58 44 L 86 44 L 86 98 L 114 98 L 114 50 L 146 50 L 146 90 L 176 90 L 176 72 L 215 72
+    L 228 72 L 228 60 L 234 60 L 234 84 L 240 84 L 240 54 L 246 54 L 246 90 L 252 90 L 252 62 L 258 62 L 258 82 L 264 82 L 264 52 L 270 52 L 270 92 L 276 92 L 276 60 L 282 60 L 282 84 L 288 84 L 288 56 L 294 56 L 294 88 L 300 88 L 300 62 L 306 62 L 306 82 L 312 82 L 312 54 L 318 54 L 318 90 L 324 90 L 324 62 L 330 62 L 330 82 L 336 82 L 336 58 L 342 58 L 342 86 L 348 86 L 348 64 L 354 64 L 354 80 L 360 80 L 360 72 L 395 72
+    L 565 72
+    L 586 72 L 594 38 L 602 100 L 610 56 L 618 72 L 644 72 L 653 28 L 661 108 L 670 46 L 678 72 L 704 72 L 712 50 L 718 88 L 725 64 L 732 72 L 748 72
+  " />
+
+  <!-- Terminal glowing beacon -->
+  <circle class="end-halo" cx="748" cy="72" r="5" />
+  <circle class="end-halo-inner" cx="748" cy="72" r="6" />
+  <circle class="end-dot" cx="748" cy="72" r="3.5" />
+
+  <!-- Zone labels -->
+  <text class="label z1" x="128" y="134">synth</text>
+  <text class="label z2" x="305" y="134">ascii</text>
+  <text class="label z3" x="480" y="134">purge</text>
+  <text class="label z4" x="658" y="134">siem</text>
+</svg>

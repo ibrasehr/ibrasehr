@@ -1,0 +1,309 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 184" width="800" height="184" role="img" aria-label="Sentinel-Purge forensic erasure cycle: guardrail and SHA-256, multi-pass overwrite, entropy verification and unlink into cert.json and audit.jsonl">
+  <style>
+    .bus {
+      fill: none;
+      stroke: #30363d;
+      stroke-width: 1;
+    }
+    .bus-pulse {
+      fill: #a371f7;
+      animation: bus-travel 6s linear infinite;
+    }
+    .bus-halo {
+      fill: #a371f7;
+      opacity: 0.28;
+      animation: bus-travel 6s linear infinite;
+    }
+
+    .card {
+      fill: #161b22;
+      stroke: #30363d;
+      stroke-width: 1;
+    }
+    .s1-card { animation: s1-border 6s linear infinite; }
+    .s2-card { animation: s2-border 6s linear infinite; }
+    .s3-card { animation: s3-border 6s linear infinite; }
+    .out-card {
+      fill: #161b22;
+      stroke: #30363d;
+      stroke-width: 1;
+      animation: out-border 6s linear infinite;
+    }
+
+    .stage-title {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 9.5px;
+      fill: #8b949e;
+      letter-spacing: 0.06em;
+    }
+    .stage-meta {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 9px;
+      fill: #8b949e;
+      text-anchor: end;
+    }
+    .pill {
+      fill: #0d1117;
+      stroke: #30363d;
+      stroke-width: 1;
+    }
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 10px;
+      fill: #e6edf3;
+    }
+    .mono-muted {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 9px;
+      fill: #8b949e;
+    }
+    .mono-center {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 9.5px;
+      fill: #e6edf3;
+      text-anchor: middle;
+    }
+
+    .led { fill: #30363d; }
+    .s1-led  { animation: s1-led 6s linear infinite; }
+    .s2-led  { animation: s2-led 6s linear infinite; }
+    .s3-led  { animation: s3-led 6s linear infinite; }
+    .out-led { animation: out-led 6s linear infinite; }
+
+    /* Stage 1 SHA-256 stream bar */
+    .sha-track {
+      stroke: #30363d;
+      stroke-width: 2;
+      stroke-linecap: round;
+    }
+    .sha-fill {
+      stroke: #a371f7;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-dasharray: 156;
+      stroke-dashoffset: 156;
+      animation: sha-stream 6s linear infinite;
+    }
+
+    /* Stage 2 multi-pass blocks: 0x00 -> 0xFF -> urnd */
+    .blk {
+      fill: #0d1117;
+      stroke: #30363d;
+      stroke-width: 1;
+    }
+    .pass-00 { animation: p00 6s linear infinite; }
+    .pass-ff { animation: pff 6s linear infinite; }
+    .pass-ur { animation: pur 6s linear infinite; }
+
+    .d0 { animation-delay: 0.00s; }
+    .d1 { animation-delay: 0.16s; }
+    .d2 { animation-delay: 0.32s; }
+    .d3 { animation-delay: 0.48s; }
+
+    .s2-prog-track {
+      stroke: #30363d;
+      stroke-width: 2;
+      stroke-linecap: round;
+    }
+    .s2-prog-fill {
+      stroke: #a371f7;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-dasharray: 208;
+      stroke-dashoffset: 208;
+      animation: s2-progress 6s linear infinite;
+    }
+
+    /* Stage 3 entropy bars */
+    .ent-bar {
+      fill: #30363d;
+      animation: ent-check 6s linear infinite;
+    }
+    .e1 { animation-delay: 0.00s; }
+    .e2 { animation-delay: 0.18s; }
+    .e3 { animation-delay: 0.36s; }
+
+    .caption {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11px;
+      fill: #8b949e;
+      text-anchor: middle;
+      letter-spacing: 0.03em;
+    }
+
+    @keyframes bus-travel {
+      0%   { transform: translateX(0px); opacity: 0; }
+      4%   { opacity: 1; }
+      92%  { opacity: 1; }
+      100% { transform: translateX(674px); opacity: 0; }
+    }
+    @keyframes s1-border {
+      0%, 26%, 100% { stroke: #30363d; }
+      4%, 20%       { stroke: #e6edf3; }
+    }
+    @keyframes s2-border {
+      0%, 24%, 64%, 100% { stroke: #30363d; }
+      30%, 58%           { stroke: #e6edf3; }
+    }
+    @keyframes s3-border {
+      0%, 60%, 90%, 100% { stroke: #30363d; }
+      66%, 84%           { stroke: #e6edf3; }
+    }
+    @keyframes out-border {
+      0%, 82%, 100% { stroke: #30363d; }
+      86%, 96%      { stroke: #a371f7; }
+    }
+    @keyframes s1-led {
+      0%, 26%, 100% { fill: #30363d; }
+      4%, 20%       { fill: #a371f7; }
+    }
+    @keyframes s2-led {
+      0%, 24%, 64%, 100% { fill: #30363d; }
+      30%, 58%           { fill: #a371f7; }
+    }
+    @keyframes s3-led {
+      0%, 60%, 90%, 100% { fill: #30363d; }
+      66%, 84%           { fill: #a371f7; }
+    }
+    @keyframes out-led {
+      0%, 82%, 100% { fill: #30363d; }
+      86%, 96%      { fill: #a371f7; }
+    }
+    @keyframes sha-stream {
+      0%, 4%   { stroke-dashoffset: 156; opacity: 1; }
+      22%, 28% { stroke-dashoffset: 0; opacity: 1; }
+      34%, 100%{ stroke-dashoffset: 0; opacity: 0; }
+    }
+    @keyframes p00 {
+      0%, 24%  { opacity: 0; }
+      26%, 35% { opacity: 1; }
+      37%, 100%{ opacity: 0; }
+    }
+    @keyframes pff {
+      0%, 35%  { opacity: 0; }
+      37%, 46% { opacity: 1; }
+      48%, 100%{ opacity: 0; }
+    }
+    @keyframes pur {
+      0%, 46%  { opacity: 0; }
+      48%, 62% { opacity: 1; }
+      66%, 100%{ opacity: 0; }
+    }
+    @keyframes s2-progress {
+      0%, 25%  { stroke-dashoffset: 208; opacity: 1; }
+      58%, 65% { stroke-dashoffset: 0; opacity: 1; }
+      72%, 100%{ stroke-dashoffset: 0; opacity: 0; }
+    }
+    @keyframes ent-check {
+      0%, 60%, 90%, 100% { fill: #30363d; }
+      66%, 72%           { fill: #a371f7; }
+      74%, 84%           { fill: #e6edf3; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .bus-pulse, .bus-halo, .s1-card, .s2-card, .s3-card, .out-card,
+      .s1-led, .s2-led, .s3-led, .out-led, .sha-fill,
+      .pass-00, .pass-ff, .pass-ur, .s2-prog-fill, .ent-bar {
+        animation: none;
+      }
+      .bus-pulse, .bus-halo { opacity: 0; }
+      .sha-fill { stroke-dashoffset: 0; opacity: 0.85; }
+      .pass-00, .pass-ff { opacity: 0; }
+      .pass-ur { opacity: 1; }
+      .s2-prog-fill { stroke-dashoffset: 0; opacity: 0.85; }
+      .ent-bar { fill: #e6edf3; }
+      .s1-led, .s2-led, .s3-led, .out-led { fill: #a371f7; }
+    }
+  </style>
+
+  <!-- Pipeline bus lines -->
+  <line class="bus" x1="216" y1="82" x2="244" y2="82" />
+  <line class="bus" x1="480" y1="82" x2="508" y2="82" />
+  <path class="bus" d="M 680 82 L 691 82 L 691 59 L 702 59" />
+  <path class="bus" d="M 691 82 L 691 105 L 702 105" />
+
+  <!-- Traveling pulse -->
+  <circle class="bus-halo" cx="28" cy="82" r="6" />
+  <circle class="bus-pulse" cx="28" cy="82" r="2.5" />
+
+  <!-- Stage 1: Guardrail & SHA-256 -->
+  <rect class="card s1-card" x="28" y="26" width="188" height="112" rx="6" />
+  <text class="stage-title" x="40" y="44">01 · GUARDRAIL</text>
+  <circle class="led s1-led" cx="204" cy="41" r="2.5" />
+
+  <rect class="pill" x="40" y="54" width="164" height="24" rx="4" />
+  <text class="mono" x="48" y="70">device_detection</text>
+  <text class="mono-muted" x="196" y="70" text-anchor="end">OK</text>
+
+  <text class="mono-muted" x="40" y="97">SHA-256</text>
+  <text class="mono-muted" x="204" y="97" text-anchor="end">a9f4..c812</text>
+  <line class="sha-track" x1="40" y1="110" x2="196" y2="110" />
+  <line class="sha-fill" x1="40" y1="110" x2="196" y2="110" />
+
+  <!-- Stage 2: Multi-pass Overwrite -->
+  <rect class="card s2-card" x="244" y="26" width="236" height="112" rx="6" />
+  <text class="stage-title" x="256" y="44">02 · OVERWRITE</text>
+  <text class="stage-meta" x="454" y="44">NIST / DoD</text>
+  <circle class="led s2-led" cx="468" cy="41" r="2.5" />
+
+  <!-- 4 data-block cells -->
+  <g transform="translate(258, 56)">
+    <rect class="blk" width="46" height="38" rx="4" />
+    <text class="mono-muted" x="23" y="23" text-anchor="middle">blk0</text>
+    <g class="pass-00 d0"><rect class="blk" width="46" height="38" rx="4" /><text class="mono-center" x="23" y="23">0x00</text></g>
+    <g class="pass-ff d0"><rect class="blk" width="46" height="38" rx="4" stroke="#a371f7" /><text class="mono-center" x="23" y="23" fill="#a371f7">0xFF</text></g>
+    <g class="pass-ur d0"><rect class="blk" width="46" height="38" rx="4" /><text class="mono-center" x="23" y="23">urnd</text></g>
+  </g>
+  <g transform="translate(312, 56)">
+    <rect class="blk" width="46" height="38" rx="4" />
+    <text class="mono-muted" x="23" y="23" text-anchor="middle">blk1</text>
+    <g class="pass-00 d1"><rect class="blk" width="46" height="38" rx="4" /><text class="mono-center" x="23" y="23">0x00</text></g>
+    <g class="pass-ff d1"><rect class="blk" width="46" height="38" rx="4" stroke="#a371f7" /><text class="mono-center" x="23" y="23" fill="#a371f7">0xFF</text></g>
+    <g class="pass-ur d1"><rect class="blk" width="46" height="38" rx="4" /><text class="mono-center" x="23" y="23">urnd</text></g>
+  </g>
+  <g transform="translate(366, 56)">
+    <rect class="blk" width="46" height="38" rx="4" />
+    <text class="mono-muted" x="23" y="23" text-anchor="middle">blk2</text>
+    <g class="pass-00 d2"><rect class="blk" width="46" height="38" rx="4" /><text class="mono-center" x="23" y="23">0x00</text></g>
+    <g class="pass-ff d2"><rect class="blk" width="46" height="38" rx="4" stroke="#a371f7" /><text class="mono-center" x="23" y="23" fill="#a371f7">0xFF</text></g>
+    <g class="pass-ur d2"><rect class="blk" width="46" height="38" rx="4" /><text class="mono-center" x="23" y="23">urnd</text></g>
+  </g>
+  <g transform="translate(420, 56)">
+    <rect class="blk" width="46" height="38" rx="4" />
+    <text class="mono-muted" x="23" y="23" text-anchor="middle">blk3</text>
+    <g class="pass-00 d3"><rect class="blk" width="46" height="38" rx="4" /><text class="mono-center" x="23" y="23">0x00</text></g>
+    <g class="pass-ff d3"><rect class="blk" width="46" height="38" rx="4" stroke="#a371f7" /><text class="mono-center" x="23" y="23" fill="#a371f7">0xFF</text></g>
+    <g class="pass-ur d3"><rect class="blk" width="46" height="38" rx="4" /><text class="mono-center" x="23" y="23">urnd</text></g>
+  </g>
+
+  <line class="s2-prog-track" x1="258" y1="112" x2="466" y2="112" />
+  <line class="s2-prog-fill" x1="258" y1="112" x2="466" y2="112" />
+
+  <!-- Stage 3: Verify & Unlink -->
+  <rect class="card s3-card" x="508" y="26" width="172" height="112" rx="6" />
+  <text class="stage-title" x="520" y="44">03 · VERIFY</text>
+  <text class="stage-meta" x="656" y="44">H&gt;=7.2</text>
+  <circle class="led s3-led" cx="668" cy="41" r="2.5" />
+
+  <!-- Header / Body / Tail entropy check -->
+  <text class="mono-muted" x="520" y="64">HDR</text>
+  <rect class="ent-bar e1" x="552" y="57" width="114" height="6" rx="2" />
+  <text class="mono-muted" x="520" y="81">BDY</text>
+  <rect class="ent-bar e2" x="552" y="74" width="114" height="6" rx="2" />
+  <text class="mono-muted" x="520" y="98">TAIL</text>
+  <rect class="ent-bar e3" x="552" y="91" width="114" height="6" rx="2" />
+
+  <text class="mono-muted" x="520" y="120">16ch · trunc · unlink</text>
+
+  <!-- Output artifacts -->
+  <rect class="out-card" x="702" y="44" width="74" height="30" rx="5" />
+  <text class="mono-center" x="739" y="63">cert.json</text>
+  <circle class="led out-led" cx="769" cy="51" r="2" />
+
+  <rect class="out-card" x="702" y="90" width="74" height="30" rx="5" />
+  <text class="mono-center" x="739" y="109">audit.jsonl</text>
+  <circle class="led out-led" cx="769" cy="97" r="2" />
+
+  <!-- Caption -->
+  <text class="caption" x="400" y="168">NIST 800-88 · SHA-256 · H&gt;=7.2 verify · JSONL audit</text>
+</svg>

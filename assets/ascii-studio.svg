@@ -1,0 +1,174 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 198" width="800" height="198" role="img" aria-label="Live ASCII Art Studio true-black canvas with scanning luminance line and animated parameter sliders">
+  <style>
+    .canvas-frame {
+      fill: #000000;
+      stroke: #30363d;
+      stroke-width: 1;
+    }
+    .divider {
+      stroke: #30363d;
+      stroke-width: 1;
+    }
+    .ascii-row {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11px;
+      fill: #8b949e;
+      text-anchor: middle;
+      letter-spacing: 0.14em;
+      animation: row-scan 3.6s linear infinite;
+    }
+    .r1 { animation-delay: 0.16s; }
+    .r2 { animation-delay: 0.48s; }
+    .r3 { animation-delay: 0.80s; }
+    .r4 { animation-delay: 1.12s; }
+    .r5 { animation-delay: 1.44s; }
+    .r6 { animation-delay: 1.76s; }
+    .r7 { animation-delay: 2.08s; }
+    .r8 { animation-delay: 2.40s; }
+    .r9 { animation-delay: 2.72s; }
+
+    .scanline {
+      stroke: #a371f7;
+      stroke-width: 1.5;
+      animation: scan 3.6s linear infinite;
+    }
+    .scan-glow {
+      fill: #a371f7;
+      opacity: 0.10;
+      animation: scan 3.6s linear infinite;
+    }
+
+    .hud-label {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 9.5px;
+      fill: #8b949e;
+      letter-spacing: 0.08em;
+    }
+    .hud-val {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 9.5px;
+      fill: #e6edf3;
+      text-anchor: end;
+    }
+    .track {
+      stroke: #30363d;
+      stroke-width: 2;
+      stroke-linecap: round;
+    }
+    .thumb-1 {
+      fill: #a371f7;
+      animation: slide-1 5.4s ease-in-out infinite;
+    }
+    .thumb-2 {
+      fill: #e6edf3;
+      animation: slide-2 4.2s ease-in-out infinite;
+    }
+    .thumb-3 {
+      fill: #e6edf3;
+      animation: slide-3 6.0s ease-in-out infinite;
+    }
+    .live-dot {
+      fill: #a371f7;
+      animation: blink 1.8s ease-in-out infinite;
+    }
+
+    .caption {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11px;
+      fill: #8b949e;
+      text-anchor: middle;
+      letter-spacing: 0.03em;
+    }
+
+    @keyframes scan {
+      0%   { transform: translateY(0px); opacity: 0; }
+      5%   { opacity: 1; }
+      95%  { opacity: 1; }
+      100% { transform: translateY(134px); opacity: 0; }
+    }
+    @keyframes row-scan {
+      0%, 22%, 100% { fill: #e6edf3; opacity: 0.65; }
+      6%            { fill: #a371f7; opacity: 1; }
+      13%           { fill: #e6edf3; opacity: 1; }
+    }
+    @keyframes slide-1 {
+      0%, 100% { transform: translateX(0px); }
+      50%      { transform: translateX(46px); }
+    }
+    @keyframes slide-2 {
+      0%, 100% { transform: translateX(34px); }
+      50%      { transform: translateX(-18px); }
+    }
+    @keyframes slide-3 {
+      0%, 100% { transform: translateX(-12px); }
+      50%      { transform: translateX(40px); }
+    }
+    @keyframes blink {
+      0%, 100% { opacity: 0.35; }
+      50%      { opacity: 1; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .scanline, .scan-glow, .ascii-row, .thumb-1, .thumb-2, .thumb-3, .live-dot {
+        animation: none;
+      }
+      .scanline, .scan-glow { transform: translateY(66px); opacity: 0.85; }
+      .ascii-row { fill: #e6edf3; opacity: 0.85; }
+      .thumb-1, .thumb-2, .thumb-3 { transform: translateX(0px); }
+      .live-dot { opacity: 1; }
+    }
+  </style>
+
+  <defs>
+    <clipPath id="ascii-clip">
+      <rect x="112" y="16" width="380" height="144" rx="6" />
+    </clipPath>
+  </defs>
+
+  <!-- True-black studio frame -->
+  <rect class="canvas-frame" x="110" y="14" width="580" height="148" rx="8" />
+  <line class="divider" x1="494" y1="26" x2="494" y2="150" />
+
+  <!-- ASCII silhouette viewport -->
+  <g clip-path="url(#ascii-clip)">
+    <text class="ascii-row r1" x="302" y="34" xml:space="preserve">..::++@@++::..</text>
+    <text class="ascii-row r2" x="302" y="48" xml:space="preserve">.::++@@####@@++::.</text>
+    <text class="ascii-row r3" x="302" y="62" xml:space="preserve">.:++@@##@@@@@@##@@++:.</text>
+    <text class="ascii-row r4" x="302" y="76" xml:space="preserve">.:+@@##@@++..++@@##@@+:.</text>
+    <text class="ascii-row r5" x="302" y="90" xml:space="preserve">:+@@##@@+:....:+@@##@@+:</text>
+    <text class="ascii-row r6" x="302" y="104" xml:space="preserve">.:+@@##@@++..++@@##@@+:.</text>
+    <text class="ascii-row r7" x="302" y="118" xml:space="preserve">.:++@@##@@@@@@##@@++:.</text>
+    <text class="ascii-row r8" x="302" y="132" xml:space="preserve">.::++@@####@@++::.</text>
+    <text class="ascii-row r9" x="302" y="146" xml:space="preserve">..::++@@++::..</text>
+
+    <!-- Horizontal scan beam -->
+    <rect class="scan-glow" x="114" y="18" width="376" height="8" />
+    <line class="scanline" x1="114" y1="22" x2="490" y2="22" />
+  </g>
+
+  <!-- Right-hand live slider panel -->
+  <circle class="live-dot" cx="516" cy="33" r="2.5" />
+  <text class="hud-label" x="526" y="36">LIVE MAP</text>
+  <text class="hud-val" x="670" y="36">60fps</text>
+
+  <!-- Slider 1: Luminance -->
+  <text class="hud-label" x="514" y="60">LUM</text>
+  <text class="hud-val" x="670" y="60">0.84</text>
+  <line class="track" x1="514" y1="69" x2="670" y2="69" />
+  <rect class="thumb-1" x="554" y="64" width="8" height="10" rx="2" />
+
+  <!-- Slider 2: Contrast -->
+  <text class="hud-label" x="514" y="94">CTR</text>
+  <text class="hud-val" x="670" y="94">+14%</text>
+  <line class="track" x1="514" y1="103" x2="670" y2="103" />
+  <rect class="thumb-2" x="586" y="98" width="8" height="10" rx="2" />
+
+  <!-- Slider 3: Density -->
+  <text class="hud-label" x="514" y="128">DEN</text>
+  <text class="hud-val" x="670" y="128">5-BIT</text>
+  <line class="track" x1="514" y1="137" x2="670" y2="137" />
+  <rect class="thumb-3" x="568" y="132" width="8" height="10" rx="2" />
+
+  <!-- Caption -->
+  <text class="caption" x="400" y="182">live luminance mapping · true-black canvas · real-time sliders</text>
+</svg>

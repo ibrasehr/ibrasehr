@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 164" width="800" height="164" role="img" aria-label="Live Hybrid Governed SIEM Platform pipeline from log ingest to rollback ledger">
+  <style>
+    .bus-line {
+      stroke: #30363d;
+      stroke-width: 1;
+    }
+    .arrow {
+      fill: none;
+      stroke: #30363d;
+      stroke-width: 1;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .pulse-a {
+      animation: travel 4s linear infinite;
+    }
+    .pulse-b {
+      animation: travel 4s linear infinite;
+      animation-delay: -2s;
+    }
+    .pulse-halo {
+      fill: #a371f7;
+      opacity: 0.28;
+    }
+    .pulse-core {
+      fill: #a371f7;
+    }
+    .pulse-sec {
+      fill: #e6edf3;
+      opacity: 0.85;
+    }
+
+    .node-box {
+      fill: #161b22;
+      stroke: #30363d;
+      stroke-width: 1;
+      animation: node-glow 4s linear infinite;
+    }
+    .node-led {
+      fill: #30363d;
+      animation: led-ping 4s linear infinite;
+    }
+    .node-bar {
+      fill: #30363d;
+      animation: bar-ping 4s linear infinite;
+    }
+
+    .n0 { animation-delay: 0.24s; }
+    .n1 { animation-delay: 1.02s; }
+    .n2 { animation-delay: 1.80s; }
+    .n3 { animation-delay: 2.58s; }
+    .n4 { animation-delay: 3.36s; }
+
+    .node-label {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 10.5px;
+      fill: #e6edf3;
+      text-anchor: middle;
+      letter-spacing: 0.02em;
+    }
+    .node-idx {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 8.5px;
+      fill: #8b949e;
+      letter-spacing: 0.06em;
+    }
+    .caption {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11px;
+      fill: #8b949e;
+      text-anchor: middle;
+      letter-spacing: 0.03em;
+    }
+
+    @keyframes travel {
+      0%   { transform: translateX(0px); opacity: 0; }
+      5%   { opacity: 1; }
+      95%  { opacity: 1; }
+      100% { transform: translateX(752px); opacity: 0; }
+    }
+    @keyframes node-glow {
+      0%, 18%, 100% { stroke: #30363d; }
+      6%            { stroke: #a371f7; }
+      12%           { stroke: #e6edf3; }
+    }
+    @keyframes led-ping {
+      0%, 18%, 100% { fill: #30363d; }
+      6%, 12%       { fill: #a371f7; }
+    }
+    @keyframes bar-ping {
+      0%, 18%, 100% { fill: #30363d; }
+      6%            { fill: #a371f7; }
+      12%           { fill: #e6edf3; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .pulse-a, .pulse-b, .node-box, .node-led, .node-bar {
+        animation: none;
+      }
+      .pulse-a { transform: translateX(376px); opacity: 1; }
+      .pulse-b { opacity: 0; }
+      .node-box { stroke: #30363d; }
+      .node-led, .node-bar { fill: #30363d; }
+    }
+  </style>
+
+  <!-- Pipeline bus line -->
+  <line class="bus-line" x1="24" y1="64" x2="776" y2="64" />
+
+  <!-- Subtle connector chevrons -->
+  <polyline class="arrow" points="175,60 180,64 175,68" />
+  <polyline class="arrow" points="323,60 328,64 323,68" />
+  <polyline class="arrow" points="471,60 476,64 471,68" />
+  <polyline class="arrow" points="619,60 624,64 619,68" />
+
+  <!-- Traveling pulses along the connecting line -->
+  <g class="pulse-a">
+    <circle class="pulse-halo" cx="24" cy="64" r="7.5" />
+    <circle class="pulse-core" cx="24" cy="64" r="3" />
+  </g>
+  <g class="pulse-b">
+    <circle class="pulse-sec" cx="24" cy="64" r="2.2" />
+  </g>
+
+  <!-- Node 1: log ingest -->
+  <rect class="node-box n0" x="42" y="38" width="124" height="52" rx="6" />
+  <text class="node-idx" x="50" y="50">01</text>
+  <circle class="node-led n0" cx="156" cy="47" r="2.2" />
+  <text class="node-label" x="104" y="69">log ingest</text>
+  <rect class="node-bar n0" x="50" y="81" width="108" height="2" rx="1" />
+
+  <!-- Node 2: correlation -->
+  <rect class="node-box n1" x="190" y="38" width="124" height="52" rx="6" />
+  <text class="node-idx" x="198" y="50">02</text>
+  <circle class="node-led n1" cx="304" cy="47" r="2.2" />
+  <text class="node-label" x="252" y="69">correlation</text>
+  <rect class="node-bar n1" x="198" y="81" width="108" height="2" rx="1" />
+
+  <!-- Node 3: random forest -->
+  <rect class="node-box n2" x="338" y="38" width="124" height="52" rx="6" />
+  <text class="node-idx" x="346" y="50">03</text>
+  <circle class="node-led n2" cx="452" cy="47" r="2.2" />
+  <text class="node-label" x="400" y="69">random forest</text>
+  <rect class="node-bar n2" x="346" y="81" width="108" height="2" rx="1" />
+
+  <!-- Node 4: analyst queue -->
+  <rect class="node-box n3" x="486" y="38" width="124" height="52" rx="6" />
+  <text class="node-idx" x="494" y="50">04</text>
+  <circle class="node-led n3" cx="600" cy="47" r="2.2" />
+  <text class="node-label" x="548" y="69">analyst queue</text>
+  <rect class="node-bar n3" x="494" y="81" width="108" height="2" rx="1" />
+
+  <!-- Node 5: rollback ledger -->
+  <rect class="node-box n4" x="634" y="38" width="124" height="52" rx="6" />
+  <text class="node-idx" x="642" y="50">05</text>
+  <circle class="node-led n4" cx="748" cy="47" r="2.2" />
+  <text class="node-label" x="696" y="69">rollback ledger</text>
+  <rect class="node-bar n4" x="642" y="81" width="108" height="2" rx="1" />
+
+  <!-- Caption -->
+  <text class="caption" x="400" y="132">real-time correlation · governed response · immutable rollback</text>
+</svg>
