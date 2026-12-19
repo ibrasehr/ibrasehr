@@ -10,6 +10,22 @@ Lately I have been splitting time between defensive security infrastructure—co
 
 ## Projects
 
+### [Hybrid Governed SIEM Platform](https://github.com/ibrasehr/hybrid-governed-siem)
+
+An end-to-end security event pipeline pairing deterministic correlation rules with ML-assisted triage and reversible response actions.
+
+<img src="assets/siem-platform.svg" width="100%" alt="Hybrid Governed SIEM Platform pipeline" />
+
+**How it works:** Normalizes incoming host and network logs into a streaming correlation engine, scores anomalous sequences with a trained Random Forest classifier, routes high-confidence alerts to an analyst approval queue, and records every containment action in an immutable rollback ledger.
+
+### [Sentinel Purge](https://github.com/ibrasehr/sentinel-purge)
+
+A deterministic file and sector sanitization utility designed for verifiable multi-pass data destruction.
+
+<img src="assets/sentinel-purge.svg" width="100%" alt="Sentinel Purge overwrite sweep" />
+
+**How it works:** Streams fixed-size block buffers directly to disk with unbuffered I/O, executing alternating bit-pattern and cryptographic random overwrites before a final `0x00` verification pass and metadata unlink.
+
 ### [Visual Synth Sequencer](https://github.com/ibrasehr/visual-synth-sequencer)
 
 A browser-based 16-step, 4-voice polyphonic step sequencer built with zero external audio libraries.
@@ -25,22 +41,6 @@ A real-time image-to-ASCII converter rendered on a true-black canvas with live c
 <img src="assets/ascii-studio.svg" width="100%" alt="ASCII Art Studio luminance canvas" />
 
 **How it works:** Samples pixel luminance from an offscreen HTML5 Canvas buffer, maps normalized brightness values to a configurable monospace character ramp (`#`, `@`, `+`, `.`, `:`), and re-renders only changed cells when slider parameters update.
-
-### [Sentinel Purge](https://github.com/ibrasehr/sentinel-purge)
-
-A deterministic file and sector sanitization utility designed for verifiable multi-pass data destruction.
-
-<img src="assets/sentinel-purge.svg" width="100%" alt="Sentinel Purge overwrite sweep" />
-
-**How it works:** Streams fixed-size block buffers directly to disk with unbuffered I/O, executing alternating bit-pattern and cryptographic random overwrites before a final `0x00` verification pass and metadata unlink.
-
-### [Hybrid Governed SIEM Platform](https://github.com/ibrasehr/hybrid-governed-siem)
-
-An end-to-end security event pipeline pairing deterministic correlation rules with ML-assisted triage and reversible response actions.
-
-<img src="assets/siem-platform.svg" width="100%" alt="Hybrid Governed SIEM Platform pipeline" />
-
-**How it works:** Normalizes incoming host and network logs into a streaming correlation engine, scores anomalous sequences with a trained Random Forest classifier, routes high-confidence alerts to an analyst approval queue, and records every containment action in an immutable rollback ledger.
 
 ---
 
