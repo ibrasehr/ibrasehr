@@ -1,10 +1,9 @@
-Systems-oriented developer building security tooling, audio/visual experiments, and governed telemetry pipelines.
-
-<img src="assets/hero-signal.svg" width="100%" alt="Project signal line" />
-
-I write focused, low-overhead software across systems programming, security engineering, and interactive web tools. My work leans toward deterministic behavior, transparent architecture, and clean interfaces without unnecessary abstraction.
-
-Lately I have been splitting time between defensive security infrastructure—combining rule-based correlation with supervised ML and reversible remediation—and compact browser-based creative utilities built directly on native platform APIs.
+Computer Science Engineering student specializing in Cybersecurity, focused on defensive security and security operations.
+I build security tools in Python:
+- SIEM/SOAR engine: detects insider threats with a Random Forest model, explains each alert, and automates tiered responses with rollback.
+- SSH log analyzer: parses auth logs and flags brute-force attempts and logins that follow repeated failures.
+- Sentinel-Purge: secure file deletion following NIST SP 800-88, with a verifiable audit certificate.
+I also build smaller side projects, such as a Java audio synthesizer and a Python ASCII art app.
 
 ---
 
