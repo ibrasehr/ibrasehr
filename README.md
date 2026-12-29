@@ -3,6 +3,7 @@ I build security tools in Python:
 - SIEM/SOAR engine: detects insider threats with a Random Forest model, explains each alert, and automates tiered responses with rollback.
 - SSH log analyzer: parses auth logs and flags brute-force attempts and logins that follow repeated failures.
 - Sentinel-Purge: secure file deletion following NIST SP 800-88, with a verifiable audit certificate.
+
 I also build smaller side projects, such as a Java audio synthesizer and a Python ASCII art app.
 
 ---
